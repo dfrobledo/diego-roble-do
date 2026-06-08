@@ -1,0 +1,28 @@
+---
+import BaseLayout from './BaseLayout.astro'
+import SectionNav from '../components/SectionNav.astro'
+import type { Lang } from '../i18n/index'
+
+export interface Props {
+  title: string
+  lang: Lang
+  section: 'pro' | 'edu' | 'astro' | 'avi'
+  description?: string
+}
+const { title, lang, section, description } = Astro.props
+
+const gradients = {
+  pro:   'linear-gradient(160deg, #020d1f 0%, #01275c 50%, #010e2a 100%)',
+  edu:   'linear-gradient(160deg, #1a0a00 0%, #3d1c00 50%, #1a0a00 100%)',
+  astro: 'linear-gradient(160deg, #0a0014 0%, #1e0040 50%, #08000f 100%)',
+  avi:   'linear-gradient(160deg, #010a02 0%, #0d2b10 50%, #010a02 100%)',
+}
+---
+<BaseLayout title={title} lang={lang} description={description}>
+  <div style={`min-height:100vh; background:${gradients[section]};`}>
+    <SectionNav lang={lang} section={section} />
+    <main style="max-width:860px; margin:0 auto; padding:48px 24px 80px;">
+      <slot />
+    </main>
+  </div>
+</BaseLayout>
