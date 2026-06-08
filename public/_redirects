@@ -1,0 +1,6 @@
+# Redirect roble.do root to diego.roble.do
+https://roble.do/* https://diego.roble.do/:splat 301!
+
+# Ensure trailing slash on language roots
+/es /es/ 301
+/en /en/ 301
