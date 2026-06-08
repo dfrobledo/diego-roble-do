@@ -1,0 +1,54 @@
+---
+import SectionLayout from '../../layouts/SectionLayout.astro'
+import { useTranslations } from '../../i18n/index'
+const t = useTranslations('es')
+const courses = [
+  { title: 'Arquitectura de Datos Empresarial',
+    desc:  'Data Warehouse · Data Lake · Lakehouse patterns · Modelado dimensional' },
+  { title: 'Analytics Engineering',
+    desc:  'dbt · Transformaciones SQL · Gobierno del dato · Linaje' },
+  { title: 'Business Intelligence Estratégico',
+    desc:  'KPIs · Dashboarding · Integración con estrategia corporativa' },
+]
+---
+<SectionLayout title="Academia" lang="es" section="edu"
+  description="Profesor de Postgrado en Arquitectura de Datos y Analytics — Universidad EAFIT">
+
+  <div style="margin-bottom:36px; padding-bottom:28px; border-bottom:1px solid rgba(249,168,37,0.12);">
+    <p class="ui-label" style="color:rgba(255,213,79,0.65); margin-bottom:8px;">{t('edu.label')}</p>
+    <h1 class="display display--hero" style="color:white; margin-bottom:10px;">{t('edu.title')}</h1>
+    <p class="body-large" style="color:rgba(255,255,255,0.5);">
+      {t('edu.tagline')}<br/>
+      <span style="color:#ffd54f;">{t('edu.university')}</span>
+    </p>
+  </div>
+
+  <section style="margin-bottom:36px;">
+    <p class="ui-label" style="color:rgba(255,213,79,0.6); margin-bottom:16px;">{t('edu.courses.heading')}</p>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      {courses.map((c, i) => (
+        <div style={`padding:14px 18px; border-left:2px solid rgba(255,213,79,${1 - i*0.25}); background:rgba(255,213,79,${0.05 - i*0.01});`}>
+          <p class="display" style={`color:rgba(255,213,79,${1 - i*0.2}); font-size:0.7rem; margin-bottom:4px;`}>{c.title}</p>
+          <p class="body-text" style="color:rgba(255,255,255,0.45);">{c.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section style="margin-bottom:36px; padding:20px; border:1px solid rgba(255,213,79,0.12); border-radius:4px; background:rgba(255,213,79,0.03);">
+    <p class="ui-label" style="color:rgba(255,213,79,0.5); margin-bottom:10px;">FILOSOFÍA DE ENSEÑANZA</p>
+    <p class="body-text" style="color:rgba(255,255,255,0.4); font-style:italic;">
+      [Diego: agrega aquí tu filosofía de enseñanza — 2-3 oraciones sobre cómo abordas el aprendizaje de datos.]
+    </p>
+  </section>
+
+  <div style="margin-bottom:36px;">
+    <span class="ui-label" style="padding:8px 16px; border:1px solid rgba(255,213,79,0.5); color:#ffd54f; border-radius:3px; background:rgba(255,213,79,0.08);">{t('edu.award')}</span>
+  </div>
+
+  <a href="mailto:diego.robledo@gmail.com"
+    class="display" style="display:inline-block; padding:10px 22px; border:1px solid rgba(255,213,79,0.5); color:#ffd54f; font-size:0.65rem; border-radius:3px; background:rgba(255,213,79,0.08); letter-spacing:2px;">
+    {t('edu.cta.contact')}
+  </a>
+
+</SectionLayout>
