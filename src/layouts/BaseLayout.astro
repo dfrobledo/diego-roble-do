@@ -25,6 +25,26 @@ const {
     href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
     rel="stylesheet"
   />
+  <script is:inline>
+    (function() {
+      var data = sessionStorage.getItem('hyperspace-arrival');
+      if (!data) return;
+      sessionStorage.removeItem('hyperspace-arrival');
+      var d = JSON.parse(data);
+      var el = document.createElement('div');
+      el.id = 'hs-arrival';
+      el.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#00000f;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.9s ease;';
+      el.innerHTML = '<div style="font-family:Orbitron,sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:' + d.color + ';">&#9658; ' + d.name + '</div>'
+        + '<div style="font-family:monospace;font-size:0.6rem;letter-spacing:2px;color:rgba(255,255,255,0.35);margin-top:8px;">' + d.sub + '</div>';
+      document.documentElement.appendChild(el);
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          el.style.opacity = '0';
+          setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 900);
+        }, 150);
+      });
+    })();
+  </script>
 </head>
 <body>
   <slot />

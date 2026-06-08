@@ -119,10 +119,10 @@ function makeStars(count: number): BGStar[] {
   }))
 }
 
-function drawOrbit(ctx: CanvasRenderingContext2D, cx:number, cy:number, p:Planet, color:string) {
+function drawOrbit(ctx: CanvasRenderingContext2D, cx:number, cy:number, p:Planet, color:string, scale = 1) {
   ctx.save()
   ctx.beginPath()
-  ctx.ellipse(cx, cy, p.orbitRx, p.orbitRy, 0, 0, Math.PI * 2)
+  ctx.ellipse(cx, cy, p.orbitRx * scale, p.orbitRy * scale, 0, 0, Math.PI * 2)
   ctx.strokeStyle = color
   ctx.lineWidth = 0.8
   ctx.setLineDash([3, 6])
@@ -131,31 +131,31 @@ function drawOrbit(ctx: CanvasRenderingContext2D, cx:number, cy:number, p:Planet
   ctx.restore()
 }
 
-function drawPlanet(ctx: CanvasRenderingContext2D, x:number, y:number, p:Planet) {
-  const glow = ctx.createRadialGradient(x, y, 0, x, y, p.r * 3)
+function drawPlanet(ctx: CanvasRenderingContext2D, x:number, y:number, p:Planet, r: number) {
+  const glow = ctx.createRadialGradient(x, y, 0, x, y, r * 3)
   glow.addColorStop(0, p.glowColor)
   glow.addColorStop(1, 'rgba(0,0,0,0)')
   ctx.fillStyle = glow
-  ctx.beginPath(); ctx.arc(x, y, p.r * 3, 0, Math.PI * 2); ctx.fill()
+  ctx.beginPath(); ctx.arc(x, y, r * 3, 0, Math.PI * 2); ctx.fill()
 
-  const body = ctx.createRadialGradient(x - p.r * 0.3, y - p.r * 0.3, p.r * 0.1, x, y, p.r)
+  const body = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r)
   body.addColorStop(0, p.colorInner); body.addColorStop(0.4, p.colorMid); body.addColorStop(1, p.colorOuter)
   ctx.fillStyle = body
-  ctx.beginPath(); ctx.arc(x, y, p.r, 0, Math.PI * 2); ctx.fill()
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill()
 
-  const shadow = ctx.createRadialGradient(x + p.r * 0.35, y + p.r * 0.35, 0, x, y, p.r)
+  const shadow = ctx.createRadialGradient(x + r * 0.35, y + r * 0.35, 0, x, y, r)
   shadow.addColorStop(0, 'rgba(0,0,0,0)'); shadow.addColorStop(0.6, 'rgba(0,0,0,0)'); shadow.addColorStop(1, 'rgba(0,0,0,0.55)')
   ctx.fillStyle = shadow
-  ctx.beginPath(); ctx.arc(x, y, p.r, 0, Math.PI * 2); ctx.fill()
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill()
 }
 
-function drawLabel(ctx: CanvasRenderingContext2D, x:number, y:number, p:Planet) {
+function drawLabel(ctx: CanvasRenderingContext2D, x:number, y:number, p:Planet, r: number) {
   const side = p.labelSide === 'right' ? 1 : -1
-  const lx = x + (p.r + 16) * side
+  const lx = x + (r + 16) * side
   const ly = y - 2
   ctx.strokeStyle = p.labelColor + '80'
   ctx.lineWidth = 0.7
-  ctx.beginPath(); ctx.moveTo(x + (p.r + 6) * side, y); ctx.lineTo(lx, ly); ctx.stroke()
+  ctx.beginPath(); ctx.moveTo(x + (r + 6) * side, y); ctx.lineTo(lx, ly); ctx.stroke()
   ctx.fillStyle = p.labelColor
   ctx.font = 'bold 9px "Space Mono", monospace'
   ctx.textAlign = p.labelSide === 'right' ? 'left' : 'right'
@@ -165,37 +165,39 @@ function drawLabel(ctx: CanvasRenderingContext2D, x:number, y:number, p:Planet) 
   ctx.fillText(p.sub, lx, ly + 10)
 }
 
-function drawCentralStar(ctx: CanvasRenderingContext2D, x:number, y:number, t:number) {
+function drawCentralStar(ctx: CanvasRenderingContext2D, x:number, y:number, t:number, scale = 1) {
   const pulse = 0.85 + 0.15 * Math.sin(t * 1.5)
-  const g3 = ctx.createRadialGradient(x, y, 0, x, y, 60 * pulse)
+  const s = scale
+  const g3 = ctx.createRadialGradient(x, y, 0, x, y, 60 * s * pulse)
   g3.addColorStop(0, 'rgba(255,180,0,0.12)'); g3.addColorStop(1, 'rgba(0,0,0,0)')
-  ctx.fillStyle = g3; ctx.beginPath(); ctx.arc(x, y, 60 * pulse, 0, Math.PI * 2); ctx.fill()
+  ctx.fillStyle = g3; ctx.beginPath(); ctx.arc(x, y, 60 * s * pulse, 0, Math.PI * 2); ctx.fill()
 
-  const g2 = ctx.createRadialGradient(x, y, 0, x, y, 28 * pulse)
+  const g2 = ctx.createRadialGradient(x, y, 0, x, y, 28 * s * pulse)
   g2.addColorStop(0, 'rgba(255,220,80,0.3)'); g2.addColorStop(1, 'rgba(0,0,0,0)')
-  ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(x, y, 28 * pulse, 0, Math.PI * 2); ctx.fill()
+  ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(x, y, 28 * s * pulse, 0, Math.PI * 2); ctx.fill()
 
-  const star = ctx.createRadialGradient(x-4, y-4, 1, x, y, 14)
+  const sr = 14 * s
+  const star = ctx.createRadialGradient(x - 4*s, y - 4*s, s, x, y, sr)
   star.addColorStop(0,'#fffde7'); star.addColorStop(0.3,'#ffe082'); star.addColorStop(0.7,'#ffb300'); star.addColorStop(1,'#e65100')
-  ctx.fillStyle = star; ctx.beginPath(); ctx.arc(x, y, 14, 0, Math.PI * 2); ctx.fill()
+  ctx.fillStyle = star; ctx.beginPath(); ctx.arc(x, y, sr, 0, Math.PI * 2); ctx.fill()
 
   const spike = (dx1:number,dy1:number,dx2:number,dy2:number,a:number) => {
-    const g = ctx.createLinearGradient(x,y,x+dx2,y+dy2)
+    const g = ctx.createLinearGradient(x, y, x + dx2*s, y + dy2*s)
     g.addColorStop(0,`rgba(255,220,100,${a})`); g.addColorStop(1,'rgba(255,220,100,0)')
     ctx.strokeStyle = g; ctx.lineWidth = 1.2
-    ctx.beginPath(); ctx.moveTo(x+dx1,y+dy1); ctx.lineTo(x+dx2,y+dy2); ctx.stroke()
+    ctx.beginPath(); ctx.moveTo(x + dx1*s, y + dy1*s); ctx.lineTo(x + dx2*s, y + dy2*s); ctx.stroke()
   }
   spike(0,-14,0,-38,0.7); spike(0,14,0,38,0.4); spike(-14,0,-38,0,0.6); spike(14,0,38,0,0.4)
   spike(-10,-10,-26,-26,0.25); spike(10,10,26,26,0.18)
 
-  ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.beginPath(); ctx.arc(x-4,y-4,4,0,Math.PI*2); ctx.fill()
+  ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.beginPath(); ctx.arc(x - 4*s, y - 4*s, 4*s, 0, Math.PI*2); ctx.fill()
   ctx.textAlign = 'center'
   ctx.fillStyle = 'rgba(255,220,100,0.85)'
   ctx.font = 'bold 8px "Space Mono", monospace'
-  ctx.fillText('D·F·R', x, y - 22)
+  ctx.fillText('D·F·R', x, y - 22 * s)
   ctx.fillStyle = 'rgba(255,220,100,0.5)'
   ctx.font = '7px "Space Mono", monospace'
-  ctx.fillText('DIEGO FERNANDO ROBLEDO', x, y + 30)
+  ctx.fillText('DIEGO FERNANDO ROBLEDO', x, y + 30 * s)
 }
 
 function drawHyperspace(
@@ -254,7 +256,9 @@ export function StarMap({ lang = 'es' }: StarMapProps) {
     let hyperspaceTarget: Planet | null = null
     let hyperspaceProgress = 0
     let hyperspaceActive = false
+    let hyperspaceNavigating = false
     let planetPositions: { x:number; y:number }[] = planets.map(_p => ({ x: 0, y: 0 }))
+    let currentPScale = 1
 
     const W = () => canvas.getBoundingClientRect().width
     const H = () => canvas.getBoundingClientRect().height
@@ -274,7 +278,7 @@ export function StarMap({ lang = 'es' }: StarMapProps) {
       const rect = canvas.getBoundingClientRect()
       const mx = e.clientX - rect.left, my = e.clientY - rect.top
       planets.forEach((p, i) => {
-        if (Math.hypot(mx - planetPositions[i].x, my - planetPositions[i].y) < p.r + 14) {
+        if (Math.hypot(mx - planetPositions[i].x, my - planetPositions[i].y) < p.r * currentPScale + 14) {
           hyperspaceTarget = p; hyperspaceProgress = 0; hyperspaceActive = true
         }
       })
@@ -282,11 +286,11 @@ export function StarMap({ lang = 'es' }: StarMapProps) {
     function handleMouseMove(e: MouseEvent) {
       const rect = canvas.getBoundingClientRect()
       const mx = e.clientX - rect.left, my = e.clientY - rect.top
-      const hit = planets.some((p,i) => Math.hypot(mx - planetPositions[i].x, my - planetPositions[i].y) < p.r + 14)
+      const hit = planets.some((p,i) => Math.hypot(mx - planetPositions[i].x, my - planetPositions[i].y) < p.r * currentPScale + 14)
       canvas.style.cursor = hit ? 'pointer' : 'default'
     }
     function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') { hyperspaceActive = false; hyperspaceProgress = 0; hyperspaceTarget = null }
+      if (e.key === 'Escape') { hyperspaceActive = false; hyperspaceProgress = 0; hyperspaceTarget = null; hyperspaceNavigating = false }
     }
     canvas.addEventListener('click', handleClick)
     canvas.addEventListener('mousemove', handleMouseMove)
@@ -315,16 +319,27 @@ export function StarMap({ lang = 'es' }: StarMapProps) {
       })
 
       const cx = w/2, cy = h/2
-      planets.forEach((p,i) => drawOrbit(ctx, cx, cy, p, ORBIT_COLORS[i]))
+      const orbitScale = Math.min(0.35 * w / 255, 0.44 * h / 102, 3.0)
+      const pScale = Math.sqrt(orbitScale)
+      currentPScale = pScale
+
+      planets.forEach((p,i) => drawOrbit(ctx, cx, cy, p, ORBIT_COLORS[i], orbitScale))
       planets.forEach(p => { p.angle += (2*Math.PI/p.period)*dt })
-      planetPositions = planets.map(p => planetPosition(p, p.angle, cx, cy))
+      planetPositions = planets.map(p => ({
+        x: cx + p.orbitRx * orbitScale * Math.cos(p.angle),
+        y: cy + p.orbitRy * orbitScale * Math.sin(p.angle),
+      }))
 
       planets
         .map((p,i) => ({ p, pos: planetPositions[i] }))
         .sort((a,b) => a.pos.y - b.pos.y)
-        .forEach(({ p, pos }) => { drawPlanet(ctx,pos.x,pos.y,p); drawLabel(ctx,pos.x,pos.y,p) })
+        .forEach(({ p, pos }) => {
+          const r = p.r * pScale
+          drawPlanet(ctx, pos.x, pos.y, p, r)
+          drawLabel(ctx, pos.x, pos.y, p, r)
+        })
 
-      drawCentralStar(ctx, cx, cy, t)
+      drawCentralStar(ctx, cx, cy, t, orbitScale)
 
       ctx.textAlign='left'; ctx.fillStyle='rgba(255,255,255,0.28)'
       ctx.font='8px "Space Mono",monospace'; ctx.fillText('SYS: diego.roble.do',14,20)
@@ -333,14 +348,18 @@ export function StarMap({ lang = 'es' }: StarMapProps) {
       ctx.fillText('Click a planet to travel ›', w-14, h-12)
 
       if (hyperspaceActive && hyperspaceTarget) {
-        hyperspaceProgress += dt * 0.6
-        if (hyperspaceProgress >= 1) hyperspaceProgress = 1
+        if (!hyperspaceNavigating) {
+          hyperspaceProgress += dt * 0.6
+          if (hyperspaceProgress >= 1) hyperspaceProgress = 1
+        }
         drawHyperspace(ctx, w, h, hyperspaceProgress, hyperspaceTarget)
-        if (hyperspaceProgress >= 1) {
-          const href = hyperspaceTarget.href
-          navTimer = window.setTimeout(() => { window.location.href = href }, 2000)
-          hyperspaceActive = false
-          hyperspaceTarget = null
+        if (hyperspaceProgress >= 1 && !hyperspaceNavigating) {
+          hyperspaceNavigating = true
+          const { href, labelColor, name, sub } = hyperspaceTarget
+          navTimer = window.setTimeout(() => {
+            sessionStorage.setItem('hyperspace-arrival', JSON.stringify({ color: labelColor, name, sub }))
+            window.location.href = href
+          }, 2000)
         }
       }
       animId = requestAnimationFrame(frame)
