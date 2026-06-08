@@ -1,0 +1,81 @@
+---
+import SectionLayout from '../../layouts/SectionLayout.astro'
+import { useTranslations } from '../../i18n/index'
+const t = useTranslations('es')
+const skills = ['Data Engineering','Business Intelligence','Data Governance',
+  'Analytics Engineering','Master Data Management','Data Quality','SQL','SCRUM']
+const timeline = [
+  { period:'2019 – presente', company:'Globant', role:'Data Architect · Enterprise Analytics', current: true },
+  { period:'2014 – 2018',    company:'Universidad EAFIT', role:'Docente Postgrado · Premio Docencia CEC', current: false },
+  { period:'2012',           company:'IBM Colombia', role:'Delivery Excellence – GBS Award', current: false },
+]
+const certs = [
+  'MicroStrategy Certified Project Designer & Report Developer',
+  'R Programming — Coursera (Johns Hopkins, 2015)',
+  'Data Scientist\'s Toolbox — Coursera (2014)',
+  'Transitioning from Data Warehousing to Big Data — LinkedIn Learning (2019)',
+]
+---
+<SectionLayout title="Profesional" lang="es" section="pro"
+  description="Data Architect con +20 años de experiencia en BI y Analytics">
+
+  <div style="display:flex; gap:24px; align-items:flex-start; margin-bottom:40px; padding-bottom:32px; border-bottom:1px solid rgba(79,195,247,0.12);">
+    <img
+      src="/assets/profile.svg"
+      alt="Diego Fernando Robledo"
+      width="80" height="80"
+      style="border-radius:50%; border:2px solid rgba(79,195,247,0.4); box-shadow:0 0 20px rgba(79,195,247,0.3); flex-shrink:0; object-fit:cover;"
+    />
+    <div>
+      <p class="ui-label" style="color:rgba(79,195,247,0.7); margin-bottom:8px;">{t('pro.label')}</p>
+      <h1 class="display display--hero" style="color:white; margin-bottom:10px;">{t('pro.title')}</h1>
+      <p class="body-text" style="color:rgba(255,255,255,0.55);">
+        {t('pro.tagline')}<br/>
+        {t('pro.company')} <span style="color:#4fc3f7;">Globant</span> · Medellín, Colombia
+      </p>
+    </div>
+  </div>
+
+  <section style="margin-bottom:36px;">
+    <p class="ui-label" style="color:rgba(79,195,247,0.6); margin-bottom:14px;">{t('pro.skills.heading')}</p>
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+      {skills.map(skill => (
+        <span class="ui-label" style="padding:4px 12px; border:1px solid rgba(79,195,247,0.3); color:rgba(79,195,247,0.8); border-radius:3px; background:rgba(79,195,247,0.07);">{skill}</span>
+      ))}
+    </div>
+  </section>
+
+  <section style="margin-bottom:36px;">
+    <p class="ui-label" style="color:rgba(79,195,247,0.6); margin-bottom:16px;">{t('pro.timeline.heading')}</p>
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      {timeline.map(item => (
+        <div style="display:flex; gap:16px; align-items:flex-start;">
+          <div style={`width:2px; background:rgba(79,195,247,${item.current?'0.4':'0.15'}); flex-shrink:0; align-self:stretch; min-height:36px;`}></div>
+          <div>
+            <p class="ui-label" style={`color:rgba(79,195,247,${item.current?'1':'0.5'}); margin-bottom:3px;`}>{item.period} · {item.company}</p>
+            <p class="body-text" style="color:rgba(255,255,255,0.45);">{item.role}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section style="margin-bottom:40px;">
+    <p class="ui-label" style="color:rgba(79,195,247,0.6); margin-bottom:14px;">{t('pro.certs.heading')}</p>
+    <ul class="body-text" style="color:rgba(255,255,255,0.5); padding-left:18px; display:flex; flex-direction:column; gap:6px;">
+      {certs.map(c => <li>{c}</li>)}
+    </ul>
+  </section>
+
+  <div style="display:flex; gap:12px; flex-wrap:wrap;">
+    <a href="https://co.linkedin.com/in/dfrobledo" target="_blank" rel="noopener"
+      class="display" style="padding:10px 22px; border:1px solid #4fc3f7; color:#4fc3f7; font-size:0.65rem; border-radius:3px; background:rgba(79,195,247,0.1); letter-spacing:2px;">
+      {t('pro.cta.linkedin')}
+    </a>
+    <a href="mailto:diego.robledo@gmail.com"
+      class="display" style="padding:10px 22px; border:1px solid rgba(79,195,247,0.3); color:rgba(79,195,247,0.6); font-size:0.65rem; border-radius:3px; letter-spacing:2px;">
+      {t('pro.cta.contact')}
+    </a>
+  </div>
+
+</SectionLayout>
