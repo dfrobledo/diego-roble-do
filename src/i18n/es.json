@@ -1,0 +1,39 @@
+{
+  "nav.back": "◀ Sistema Robledo",
+  "nav.lang": "EN",
+
+  "pro.label": "DATA ARCHITECT",
+  "pro.title": "Transformando datos en decisiones",
+  "pro.tagline": "+20 años de experiencia en Business Intelligence, Data Engineering y Analytics.",
+  "pro.company": "Actualmente en",
+  "pro.skills.heading": "ESPECIALIDADES",
+  "pro.timeline.heading": "TRAYECTORIA",
+  "pro.certs.heading": "CERTIFICACIONES",
+  "pro.cta.linkedin": "↗ LINKEDIN",
+  "pro.cta.contact": "✉ CONTACTO",
+
+  "edu.label": "PROFESOR · POSTGRADO",
+  "edu.title": "Arquitectura de Datos & Analytics",
+  "edu.tagline": "Formando la próxima generación de profesionales en datos.",
+  "edu.university": "Universidad EAFIT · Medellín",
+  "edu.courses.heading": "CURSOS & MÓDULOS",
+  "edu.award": "🏆 Premio Docencia CEC-EAFIT 2014",
+  "edu.cta.contact": "✉ CONSULTAS ACADÉMICAS",
+
+  "astro.label": "ASTRONOMÍA",
+  "astro.title": "Capturando fotones desde el cosmos",
+  "astro.tagline": "Ingenieros, físicos y biólogos apasionados por entender el universo.",
+  "astro.group": "Grupo Veil Nebula · Desde 2012 · Medellín",
+  "astro.activities.heading": "ACTIVIDADES",
+  "astro.cta.instagram": "↗ INSTAGRAM",
+  "astro.cta.site": "↗ SITIO WEB",
+
+  "avi.label": "AVIACIÓN",
+  "avi.title": "La libertad de volar sin motor",
+  "avi.tagline": "El arte de aprovechar las corrientes térmicas para mantenerse en el aire.",
+  "avi.subsection.photo": "FOTOGRAFÍA AÉREA",
+  "avi.subsection.soaring": "PLANEADORES",
+  "avi.subsection.sims": "SIMULADORES",
+  "avi.cta.flickr": "📷 GALERÍA FLICKR",
+  "avi.cta.youtube": "▶ YOUTUBE"
+}

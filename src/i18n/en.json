@@ -1,0 +1,39 @@
+{
+  "nav.back": "◀ Back to System",
+  "nav.lang": "ES",
+
+  "pro.label": "DATA ARCHITECT",
+  "pro.title": "Turning data into decisions",
+  "pro.tagline": "+20 years of experience in Business Intelligence, Data Engineering and Analytics.",
+  "pro.company": "Currently at",
+  "pro.skills.heading": "EXPERTISE",
+  "pro.timeline.heading": "CAREER",
+  "pro.certs.heading": "CERTIFICATIONS",
+  "pro.cta.linkedin": "↗ LINKEDIN",
+  "pro.cta.contact": "✉ CONTACT",
+
+  "edu.label": "PROFESSOR · GRADUATE",
+  "edu.title": "Data Architecture & Analytics",
+  "edu.tagline": "Training the next generation of data professionals.",
+  "edu.university": "Universidad EAFIT · Medellín",
+  "edu.courses.heading": "COURSES & MODULES",
+  "edu.award": "🏆 CEC-EAFIT Teaching Excellence Award 2014",
+  "edu.cta.contact": "✉ ACADEMIC ENQUIRIES",
+
+  "astro.label": "ASTRONOMY",
+  "astro.title": "Capturing photons from the cosmos",
+  "astro.tagline": "Engineers, physicists and biologists passionate about understanding the universe.",
+  "astro.group": "Grupo Veil Nebula · Since 2012 · Medellín",
+  "astro.activities.heading": "ACTIVITIES",
+  "astro.cta.instagram": "↗ INSTAGRAM",
+  "astro.cta.site": "↗ WEBSITE",
+
+  "avi.label": "AVIATION",
+  "avi.title": "The freedom of engineless flight",
+  "avi.tagline": "The art of riding thermal currents to stay aloft without a single drop of fuel.",
+  "avi.subsection.photo": "AERIAL PHOTOGRAPHY",
+  "avi.subsection.soaring": "GLIDERS",
+  "avi.subsection.sims": "SIMULATORS",
+  "avi.cta.flickr": "📷 FLICKR GALLERY",
+  "avi.cta.youtube": "▶ YOUTUBE"
+}
