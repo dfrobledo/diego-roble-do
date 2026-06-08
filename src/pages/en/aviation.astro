@@ -1,0 +1,61 @@
+---
+import SectionLayout from '../../layouts/SectionLayout.astro'
+import { useTranslations } from '../../i18n/index'
+const t = useTranslations('en')
+const albums = [
+  { title: 'Blue Angels · Georgia 2015', count: '~59 photos', emoji: '✈️',
+    url: 'https://www.flickr.com/photos/robledojimenez/albums/72157661278374192/' },
+  { title: 'Thunderbirds · F-Air 2019',  count: '~24 photos', emoji: '✈️',
+    url: 'https://www.flickr.com/photos/robledojimenez/albums/72157709713607331/' },
+]
+const subsections = [
+  { key: 'avi.subsection.photo',   desc: 'Precision photography at airshows — Blue Angels and Thunderbirds. View albums on Flickr.' },
+  { key: 'avi.subsection.soaring', desc: 'Engineless flight using thermal and ridge lift. YouTube channel with soaring videos.' },
+  { key: 'avi.subsection.sims',    desc: 'High-fidelity flight simulators — where the physics of flight can be practiced without limits.' },
+]
+---
+<SectionLayout title="Aviation" lang="en" section="avi"
+  description="Airshow photography, gliders, and flight simulators">
+
+  <div style="display:flex; gap:2px; margin-bottom:36px; height:140px; overflow:hidden; border-radius:6px; border:1px solid rgba(102,187,106,0.15);">
+    {albums.map(a => (
+      <a href={a.url} target="_blank" rel="noopener"
+        style="flex:1; background:linear-gradient(135deg,#0a1f0a,#1a3a1a); display:flex; flex-direction:column; align-items:center; justify-content:center; text-decoration:none;">
+        <span style="font-size:28px; margin-bottom:8px;">{a.emoji}</span>
+        <p class="ui-label" style="color:rgba(165,214,167,0.6); text-align:center; padding:0 8px;">{a.title}</p>
+        <p class="ui-label" style="color:rgba(165,214,167,0.35); margin-top:4px;">{a.count}</p>
+      </a>
+    ))}
+    <a href="https://www.youtube.com/@SoaringBrothers" target="_blank" rel="noopener"
+      style="flex:1; background:linear-gradient(135deg,#081508,#122212); display:flex; flex-direction:column; align-items:center; justify-content:center; text-decoration:none;">
+      <span style="font-size:28px; margin-bottom:8px;">🛩️</span>
+      <p class="ui-label" style="color:rgba(165,214,167,0.6); text-align:center;">Gliders</p>
+      <p class="ui-label" style="color:rgba(165,214,167,0.35); margin-top:4px;">Soaring Brothers</p>
+    </a>
+  </div>
+
+  <div style="margin-bottom:32px; padding-bottom:24px; border-bottom:1px solid rgba(102,187,106,0.1);">
+    <p class="ui-label" style="color:rgba(165,214,167,0.65); margin-bottom:8px;">{t('avi.label')}</p>
+    <h1 class="display display--section" style="color:white; margin-bottom:10px;">{t('avi.title')}</h1>
+    <p class="body-large" style="color:rgba(255,255,255,0.5); font-style:italic;">{t('avi.tagline')}</p>
+  </div>
+
+  {subsections.map(s => (
+    <div style="margin-bottom:24px; padding:16px 18px; border-left:2px solid rgba(165,214,167,0.3); background:rgba(165,214,167,0.04);">
+      <p class="display" style="color:rgba(165,214,167,0.8); font-size:0.65rem; margin-bottom:6px;">{t(s.key)}</p>
+      <p class="body-text" style="color:rgba(255,255,255,0.45);">{s.desc}</p>
+    </div>
+  ))}
+
+  <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;">
+    <a href="https://www.flickr.com/photos/robledojimenez/" target="_blank" rel="noopener"
+      class="display" style="padding:10px 20px; border:1px solid rgba(165,214,167,0.5); color:#a5d6a7; font-size:0.65rem; border-radius:3px; background:rgba(165,214,167,0.08); letter-spacing:2px;">
+      {t('avi.cta.flickr')}
+    </a>
+    <a href="https://www.youtube.com/@SoaringBrothers" target="_blank" rel="noopener"
+      class="display" style="padding:10px 20px; border:1px solid rgba(165,214,167,0.3); color:rgba(165,214,167,0.6); font-size:0.65rem; border-radius:3px; letter-spacing:2px;">
+      {t('avi.cta.youtube')}
+    </a>
+  </div>
+
+</SectionLayout>
