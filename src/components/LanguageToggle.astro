@@ -7,12 +7,12 @@ const { lang, section } = Astro.props
 const t = useTranslations(lang)
 
 const mirrorPaths: Record<string, Record<string, string>> = {
-  es: { profesional: 'professional', academia: 'academia', astronomia: 'astronomy', aviacion: 'aviation', '': '' },
-  en: { professional: 'profesional', academia: 'academia', astronomy: 'astronomia', aviation: 'aviacion', '': '' },
+  es: { pro: 'profesional', edu: 'academia', astro: 'astronomia', avi: 'aviacion', '': '' },
+  en: { pro: 'professional', edu: 'academia', astro: 'astronomy',  avi: 'aviation',   '': '' },
 }
 const otherLang: Lang = lang === 'es' ? 'en' : 'es'
-const mirroredSection = mirrorPaths[lang]?.[section] ?? section
-const switchHref = `/${otherLang}/${mirroredSection}`
+const mirroredSection = mirrorPaths[lang]?.[section] ?? ''
+const switchHref = mirroredSection ? `/${otherLang}/${mirroredSection}` : `/${otherLang}/`
 ---
 <a
   href={switchHref}
