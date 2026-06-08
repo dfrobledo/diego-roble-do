@@ -1,0 +1,24 @@
+---
+import type { Lang } from '../i18n/index'
+import { useTranslations } from '../i18n/index'
+
+export interface Props { lang: Lang; section: string }
+const { lang, section } = Astro.props
+const t = useTranslations(lang)
+
+const mirrorPaths: Record<string, Record<string, string>> = {
+  es: { profesional: 'professional', academia: 'academia', astronomia: 'astronomy', aviacion: 'aviation', '': '' },
+  en: { professional: 'profesional', academia: 'academia', astronomy: 'astronomia', aviation: 'aviacion', '': '' },
+}
+const otherLang: Lang = lang === 'es' ? 'en' : 'es'
+const mirroredSection = mirrorPaths[lang]?.[section] ?? section
+const switchHref = `/${otherLang}/${mirroredSection}`
+---
+<a
+  href={switchHref}
+  onclick={`localStorage.setItem('lang','${otherLang}')`}
+  style="font-family:var(--font-ui); font-size:0.6rem; letter-spacing:2px;
+         color:rgba(255,255,255,0.4); text-decoration:none; cursor:pointer;"
+>
+  🌐 {t('nav.lang')}
+</a>
