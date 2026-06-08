@@ -1,0 +1,57 @@
+---
+import SectionLayout from '../../layouts/SectionLayout.astro'
+import { useTranslations } from '../../i18n/index'
+const t = useTranslations('en')
+const activities = [
+  { name: '"El Cielo A Pedacitos" (The Sky in Pieces)',
+    desc: 'Biweekly virtual sky exploration sessions using astronomy simulators' },
+  { name: 'Veil Nebula School',
+    desc: 'Self-directed learning program in astronomy and related sciences' },
+  { name: 'Astrophotography',
+    desc: 'Deep-sky captures from Medellín — nebulae, galaxies, star clusters' },
+  { name: '"Kraken" Telescope',
+    desc: '8" Meade Starfinder donated to Colegio La Enseñanza — May 2024' },
+]
+---
+<SectionLayout title="Astronomy" lang="en" section="astro"
+  description="Grupo Veil Nebula — astrophotography and astronomy outreach from Medellín">
+
+  <div style="height:180px; background:linear-gradient(135deg,#0a0014,#2d0058,#0a0014);
+              display:flex; align-items:center; justify-content:center; border-radius:6px;
+              margin-bottom:36px; border:1px solid rgba(156,39,176,0.2); overflow:hidden; position:relative;">
+    <p class="ui-label" style="color:rgba(206,147,216,0.5); text-align:center; padding:0 20px;">[ ASTROPHOTOGRAPHY GALLERY — Grupo Veil Nebula ]</p>
+  </div>
+
+  <div style="margin-bottom:32px; padding-bottom:24px; border-bottom:1px solid rgba(156,39,176,0.12);">
+    <p class="ui-label" style="color:rgba(206,147,216,0.65); margin-bottom:8px;">{t('astro.group')}</p>
+    <h1 class="display display--section" style="color:white; margin-bottom:10px;">{t('astro.title')}</h1>
+    <p class="body-large" style="color:rgba(255,255,255,0.5);">{t('astro.tagline')}</p>
+    <p class="body-text" style="color:rgba(255,255,255,0.35); margin-top:6px;">
+      Based at the planetarium of Colegio La Enseñanza · Medellín, Colombia
+    </p>
+  </div>
+
+  <section style="margin-bottom:36px;">
+    <p class="ui-label" style="color:rgba(206,147,216,0.6); margin-bottom:16px;">{t('astro.activities.heading')}</p>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      {activities.map(a => (
+        <div style="padding:12px 16px; border-left:2px solid rgba(206,147,216,0.4); background:rgba(206,147,216,0.05);">
+          <p class="display" style="color:rgba(206,147,216,0.9); font-size:0.65rem; margin-bottom:3px;">{a.name}</p>
+          <p class="body-text" style="color:rgba(255,255,255,0.45);">{a.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <div style="display:flex; gap:12px; flex-wrap:wrap;">
+    <a href="https://www.instagram.com/grupoveilnebula/" target="_blank" rel="noopener"
+      class="display" style="padding:10px 20px; border:1px solid rgba(206,147,216,0.5); color:#ce93d8; font-size:0.65rem; border-radius:3px; background:rgba(206,147,216,0.08); letter-spacing:2px;">
+      {t('astro.cta.instagram')}
+    </a>
+    <a href="https://sites.google.com/view/veilnebula" target="_blank" rel="noopener"
+      class="display" style="padding:10px 20px; border:1px solid rgba(206,147,216,0.3); color:rgba(206,147,216,0.6); font-size:0.65rem; border-radius:3px; letter-spacing:2px;">
+      {t('astro.cta.site')}
+    </a>
+  </div>
+
+</SectionLayout>
