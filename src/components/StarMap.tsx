@@ -242,11 +242,14 @@ export function StarMap({ lang = 'es' }: StarMapProps) {
     const canvasEl = canvasRef.current
     if (!canvasEl) return
     const canvas: HTMLCanvasElement = canvasEl
-    const ctx = canvas.getContext('2d')!
+    const ctxOrNull = canvas.getContext('2d')
+    if (!ctxOrNull) return
+    const ctx: CanvasRenderingContext2D = ctxOrNull
     const planets = makePlanets(lang)
     const bgStars = makeStars(160)
 
     let animId = 0
+    let navTimer = 0
     let lastTime: number | null = null
     let hyperspaceTarget: Planet | null = null
     let hyperspaceProgress = 0
@@ -261,7 +264,7 @@ export function StarMap({ lang = 'es' }: StarMapProps) {
       const w = W(), h = H()
       canvas.width  = w * dpr
       canvas.height = h * dpr
-      ctx.scale(dpr, dpr)
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
     resize()
     window.addEventListener('resize', resize)
@@ -335,8 +338,9 @@ export function StarMap({ lang = 'es' }: StarMapProps) {
         drawHyperspace(ctx, w, h, hyperspaceProgress, hyperspaceTarget)
         if (hyperspaceProgress >= 1) {
           const href = hyperspaceTarget.href
-          setTimeout(() => { window.location.href = href }, 2000)
+          navTimer = window.setTimeout(() => { window.location.href = href }, 2000)
           hyperspaceActive = false
+          hyperspaceTarget = null
         }
       }
       animId = requestAnimationFrame(frame)
@@ -345,6 +349,7 @@ export function StarMap({ lang = 'es' }: StarMapProps) {
 
     return () => {
       cancelAnimationFrame(animId)
+      clearTimeout(navTimer)
       canvas.removeEventListener('click', handleClick)
       canvas.removeEventListener('mousemove', handleMouseMove)
       document.removeEventListener('keydown', handleKeyDown)
